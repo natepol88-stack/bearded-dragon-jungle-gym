@@ -144,7 +144,6 @@ bearded-dragon-jungle-gym/
 ---
 
 <p align="center">
-  Built by <a href="https://natepolishook.com"><b>Nate Polishook</b></a>, Mechanical Engineering @ Rutgers University<br>
-  <a href="https://www.linkedin.com/in/nate-polishook">LinkedIn</a> ·
-  <a href="https://github.com/natepol88-stack">GitHub</a>
+  Built by <a href="https://natepolishook.com"><b>Nate Polishook</b></a>, Mechanical Engineering at Rutgers University<br>
+  <a href="https://www.linkedin.com/in/nate-polishook">LinkedIn</a>
 </p>
