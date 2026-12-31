@@ -1,0 +1,15 @@
+# SolidWorks temp/lock/backup files
+~$*
+*.SLDPRT.bak
+*.SLDASM.bak
+*.swp
+*.tmp
+*.log
+Thumbs.db
+desktop.ini
+
+# Slicer output
+*.gcode
+
+# Private Claude skill copies (never push)
+_Claude_Skills/
