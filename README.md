@@ -17,6 +17,16 @@ A 3D printed climbing structure for my adult male bearded dragon, designed in So
 | Manufacturing | 3D printed |
 | Climbing surfaces | Must have grip |
 
+## Concept
+
+A switchback layout: a ramp climbs to a landing, then a short step up reaches a full-length basking deck with a walk-in hide underneath. The deck sits well below the 12 in limit to keep him away from the basking lamp, which is only 15 in above the tank floor.
+
+<p align="center">
+  <img src="docs/images/concept-sketch.png" alt="Concept sketch showing the ramp side, hide side, side view with lamp and top view in the tank" width="100%">
+</p>
+
+This is a proposal, not the final model.
+
 ## Roadmap
 
 - [ ] Confirm tank measurements and pick a concept
