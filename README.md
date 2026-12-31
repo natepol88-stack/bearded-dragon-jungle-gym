@@ -1,85 +1,120 @@
 <p align="center">
-  <img src="docs/images/render-ramp-side.png" alt="SolidWorks model of the jungle gym with FURY engraved on the front" width="100%">
+  <img src="docs/images/hero.png" alt="SolidWorks model of the jungle gym with FURY engraved on the front" width="100%">
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/status-ready%20to%20test%20print-CC0033?style=flat-square" alt="Status: ready to test print">
   <img src="https://img.shields.io/badge/CAD-SolidWorks-1f6feb?style=flat-square" alt="SolidWorks">
   <img src="https://img.shields.io/badge/material-PETG-333333?style=flat-square" alt="PETG">
-  <img src="https://img.shields.io/badge/build-one--piece%203D%20print-2da44e?style=flat-square" alt="One-piece 3D print">
+  <img src="https://img.shields.io/badge/supports-none-2da44e?style=flat-square" alt="No supports">
+  <img src="https://img.shields.io/badge/hardware-none-2da44e?style=flat-square" alt="No hardware">
 </p>
 
 # Bearded Dragon Jungle Gym
 
-A 3D printed climbing structure for Fury, my adult male bearded dragon, designed in SolidWorks. He kept climbing on building sets that were never meant to hold him, so this one is sized for him: a ramp, a landing, a basking deck and a hide, with his name engraved on the front.
+A 3D printed climbing structure for Fury, my adult male bearded dragon, designed in SolidWorks. He kept climbing on building sets that were never meant to hold him, so this one is sized for him: a ramp, a landing, a basking deck and two hides, with his name engraved on the front.
 
-> **The core problem:** a climber with a deck, ramp and hide would normally need supports or several bolted parts. This one is shaped to print standing on its back wall, so it comes off the printer as **one piece with no supports, bolts or inserts**.
+> **The core problem:** my first version printed as one piece, but it needed about 23.5 hours and 783 g of filament in a single job. This version is **two thin-walled parts that hook together**, with no supports, bolts or glue.
+
+## How it goes together
+
+<p align="center">
+  <img src="docs/images/exploded.png" alt="Ramp and deck pulled apart, showing the two hooks" width="85%">
+</p>
+
+Lift the ramp about 5 mm, push its two hooks through the slots in the deck wall, and lower it. Its own weight keeps it locked, and it lifts back out for cleaning.
+
+## One piece or two?
+
+I sliced both versions with the same settings (0.2 mm layers, 3 walls, 15% infill, generic PETG).
+
+| | One piece | Two parts + shoes |
+|---|:---:|:---:|
+| Total print time | 23.5 h | **16.3 h** |
+| Longest single print | 23.5 h | **8.1 h** |
+| Filament | 783 g | **487 g** |
+| Lost if a print fails | Everything | One part |
+
+Most of the savings come from thinner walls, not from the split itself. Splitting lets each part lie on its side, so the thin walls print without supports and the layers run along the length of the deck and ramp.
+
+*Times come from a Creality K1 Max profile, because my slicer has no K2 profile. Expect the K2 to differ somewhat.*
 
 ## The design
 
-| Hide side | Front |
-|:---:|:---:|
-| <img src="docs/images/render-hide-side.png" alt="Hide side of the model" width="100%"> | <img src="docs/images/render-front.png" alt="Front of the model" width="100%"> |
+<p align="center">
+  <img src="docs/images/hide-side.png" alt="Hide side, showing the doorway through to the space under the ramp" width="85%">
+</p>
 
 | Feature | Size |
 |---|---|
-| Base footprint | 240 × 240 mm (9.4 × 9.4 in) |
+| Footprint | 240 × 240 mm (9.4 × 9.4 in) |
 | Basking deck | 240 × 125 mm (9.4 × 4.9 in), 165 mm (6.5 in) high |
-| Ramp | 110 mm (4.3 in) clear width, 36° |
-| Landing | 130 mm (5.1 in) high, with a half step up to the deck |
-| Hide | Under the deck, open at the front and one side |
-| Name | 22 mm tall letters, engraved 2 mm deep |
+| Ramp | 112 mm (4.4 in) wide, about 37° |
+| Landing | 146 mm (5.7 in) high, one small step below the deck |
+| Main hide | Under the deck, open at the front and side |
+| Second hide | Under the ramp, through a 93 mm (3.7 in) wide doorway |
+| Name | 22 mm tall letters, engraved 1.5 mm deep |
 
-**Why it looks this way**
-
-- **Deck height:** the tank is only 15 in tall with a 100 W lamp on top, so the deck is 6.5 in high instead of the 12 in I first planned. That leaves 8.5 in to the lamp.
-- **Grip:** rounded rungs on every climbing surface, with 16 to 20 mm gaps for strips of liner.
-- **Safety:** rounded edges where he climbs, low curbs on the drops, and the space under the ramp sealed so he can't get wedged in it.
-- **Uneven floor:** the back of the tank is felt that sits about 1/4 in lower than the tile. Press-in feet 5, 6 and 7 mm thick level the back.
+- **Deck height:** the tank is 15 in tall with a 100 W lamp on top, so the deck is 6.5 in high instead of the 12 in I first planned.
+- **Grip:** rungs on every climbing surface, with gaps for strips of liner.
+- **Safety:** low curbs on the outer edges, and a wall under the ramp that stops him crawling into the narrow end.
+- **Uneven floor:** the back of the tank is felt that sits about 1/4 in lower than the tile, so slip-on shoes level the back.
 
 ## Printing
 
-Open [`STL/Fury_Jungle_Gym.STL`](STL/Fury_Jungle_Gym.STL). It is already in print orientation, standing on its back wall, with the feet beside it.
+Every STL is already turned the right way up. Print one of each file.
 
-| Setting | Value |
-|---|---|
-| Material | PETG |
-| Print volume needed | 240 × 209 × 240 mm, plus brim |
-| Supports | Off |
-| Walls / infill | 3 walls, 15% |
-| Brim | 5 to 8 mm |
-| Filament | About 0.85 kg (estimate, check the slicer) |
+| File | What it is | Bed size × height | Time | Filament |
+|---|---|---|:---:|:---:|
+| [`1_Deck.stl`](STL/1_Deck.stl) | Deck, hide and nameplate | 171 × 240 × 125 mm | 8.1 h | 256 g |
+| [`2_Ramp.stl`](STL/2_Ramp.stl) | Ramp and landing | 154 × 240 × 124 mm | 7.0 h | 203 g |
+| [`3_Leveling_Shoes.stl`](STL/3_Leveling_Shoes.stl) | Three shoes each of 5, 6 and 7 mm | 58 × 94 × 15 mm | 1.2 h | 28 g |
 
-The two rear feet press into the sockets under the back edge. The smallest pair is 5 mm thick, the middle pair 6 mm and the largest pair 7 mm.
+**Settings:** PETG, 0.2 mm layers, 3 walls, 15% infill, 5 mm brim, supports off.
 
-**Before he uses it:** measure the deck temperature under the lamp with an infrared thermometer.
+1. Print the shoes first. They are quick, and they show whether the slots fit the 2.4 mm walls.
+2. Print the deck and the ramp, then hook them together.
+3. Slide three matching shoes on at the back: two under the deck's back wall and one under the ramp's side wall.
+4. Add grip liner between the rungs.
+5. Press firmly on the deck edges, then check the deck temperature under the lamp with an infrared thermometer before he uses it.
 
 ## Repository layout
 
 ```text
 bearded-dragon-jungle-gym/
-├── CAD/Fury_Jungle_Gym.SLDPRT   # editable SolidWorks part
-├── STL/Fury_Jungle_Gym.STL      # ready to slice
-└── docs/
-    ├── images/                  # renders and concept sketch
-    ├── concept_sketch.py        # draws the concept sketch
-    └── check_stl.py             # checks the exported STL
+├── STL/                      # print these
+│   ├── 1_Deck.stl
+│   ├── 2_Ramp.stl
+│   └── 3_Leveling_Shoes.stl
+├── CAD/                      # editable SolidWorks parts and assembly
+├── docs/
+│   ├── images/               # renders and concept sketch
+│   ├── concept_sketch.py     # draws the concept sketch
+│   ├── orient_for_print.py   # turns SolidWorks exports for printing
+│   └── check_stl.py          # checks the STLs
+└── archive/
+    └── one-piece-version/    # first design, kept for reference
 ```
 
 <details>
-<summary>Original concept sketch</summary>
+<summary>Earlier versions</summary>
 
-The first idea was six bolted parts. The final model keeps the same ramp and deck but prints in one piece.
+**One-piece version:** the same idea with 5 to 6 mm walls.
 
-<img src="docs/images/concept-sketch.png" alt="Original concept sketch" width="100%">
+<img src="archive/one-piece-version/render.png" alt="One-piece version" width="70%">
+
+**Concept sketch:** the first idea, as six bolted parts.
+
+<img src="docs/images/concept-sketch.png" alt="Original concept sketch" width="70%">
 
 </details>
 
 ## Roadmap
 
 - [x] Tank measurements and concept
-- [x] SolidWorks model with engraved name
-- [x] Overhang and mesh checks on the STL
+- [x] One-piece SolidWorks model
+- [x] Lighter two-part redesign
+- [x] Fit, overhang and slicing checks
 - [ ] Print it
 - [ ] Add grip and check the deck temperature
 - [ ] Photos of Fury using it
