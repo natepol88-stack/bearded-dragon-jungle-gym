@@ -14,7 +14,7 @@
 
 A 3D printed climbing structure for Fury, my adult male bearded dragon, designed in SolidWorks. He kept climbing on building sets that were never meant to hold him, so this one is sized for him: a ramp, a landing, a basking deck and two hides, with his name engraved on the front.
 
-> **The core problem:** my first version printed as one piece, but it needed about 23.5 hours and 783 g of filament in a single job. This version is **two thin-walled parts that hook together**, with no supports, bolts or glue.
+> **Why two parts:** my first version printed as one piece, but it needed about 23.5 hours and 783 g of filament in a single job. This version is **two thin-walled parts that hook together**, plus small leveling shoes, with no supports, bolts or glue.
 
 ## How it goes together
 
@@ -30,14 +30,14 @@ I sliced both versions with the same settings (0.2 mm layers, 3 walls, 15% infil
 
 | | One piece | Two parts + shoes |
 |---|:---:|:---:|
-| Total print time | 23.5 h | **16.3 h** |
-| Longest single print | 23.5 h | **8.1 h** |
-| Filament | 783 g | **487 g** |
+| Total print time | 23.5 h | **16.5 h** |
+| Longest single print | 23.5 h | **8.3 h** |
+| Filament | 783 g | **496 g** |
 | Lost if a print fails | Everything | One part |
 
 Most of the savings come from thinner walls, not from the split itself. Splitting lets each part lie on its side, so the thin walls print without supports and the layers run along the length of the deck and ramp.
 
-*Times come from a Creality K1 Max profile, because my slicer has no K2 profile. Expect the K2 to differ somewhat.*
+*Times are estimates from a Creality K1 Max profile. Other printers will differ.*
 
 ## The design
 
@@ -55,18 +55,38 @@ Most of the savings come from thinner walls, not from the split itself. Splittin
 | Second hide | Under the ramp, through a 93 mm (3.7 in) wide doorway |
 | Name | 22 mm tall letters, engraved 1.5 mm deep |
 
-- **Deck height:** the tank is 15 in tall with a 100 W lamp on top, so the deck is 6.5 in high instead of the 12 in I first planned.
+- **Deck height:** the tank is 15 in tall with a 100 W lamp on top, so I kept the deck at 6.5 in to leave about 8.5 in below the lamp.
 - **Grip:** rungs on every climbing surface, with gaps for strips of liner.
 - **Safety:** low curbs on the outer edges, and a wall under the ramp that stops him crawling into the narrow end.
 - **Uneven floor:** the back of the tank is felt that sits about 1/4 in lower than the tile, so slip-on shoes level the back.
 
+## Strength
+
+I ran a finite element check on both parts, pressing on the weakest spots with **2 kg, about four times his expected weight**. The first run showed the front corner of the deck moving about 15 mm, so I widened the upright beside the front opening from 10 to 35 mm.
+
+| Load of 2 kg on | Movement | Peak stress |
+|---|:---:|:---:|
+| Deck, middle | 1.6 mm | 2.8 MPa |
+| Deck, outer edge | 2.8 mm | 3.8 MPa |
+| Deck, front corner | 2.4 mm | 2.4 MPa |
+| Ramp, inner edge | 1.8 mm | 4.3 MPa |
+| Landing, front inner edge | 2.0 mm | 3.7 MPa |
+
+Printed PETG is reported to pull apart at around 30 MPa between layers, its weakest direction. This is a simulation of a simplified model at room temperature, not a test of the printed part.
+
+**Limits for use**
+- **Load:** keep it to one bearded dragon, and never press or load it with more than 2 kg. A separate buckling estimate put the weakest spot, the outer back corner, at about 3.7 kg in the worst case.
+- **Setup:** always hook both parts together, fit the leveling shoes so nothing rocks, and put the open side of the deck against the tank wall so a hard jump can't tip it.
+- **Heat:** PETG starts to soften at roughly 60 to 70 °C. Measure the deck after the lamp has been on for a few hours, and don't use it if any spot reaches 50 °C.
+- **Wear:** stop using it if a wall bows or the hooks crack or turn white.
+
 ## Printing
 
-Every STL is already turned the right way up. Print one of each file.
+Every STL is already in its print orientation. Print one of each file. Full settings are in the [printing instructions](docs/PRINTING.md).
 
 | File | What it is | Bed size × height | Time | Filament |
 |---|---|---|:---:|:---:|
-| [`1_Deck.stl`](STL/1_Deck.stl) | Deck, hide and nameplate | 171 × 240 × 125 mm | 8.1 h | 256 g |
+| [`1_Deck.stl`](STL/1_Deck.stl) | Deck, hide and nameplate | 171 × 240 × 125 mm | 8.3 h | 264 g |
 | [`2_Ramp.stl`](STL/2_Ramp.stl) | Ramp and landing | 154 × 240 × 124 mm | 7.0 h | 203 g |
 | [`3_Leveling_Shoes.stl`](STL/3_Leveling_Shoes.stl) | Three shoes each of 5, 6 and 7 mm | 58 × 94 × 15 mm | 1.2 h | 28 g |
 
@@ -76,7 +96,7 @@ Every STL is already turned the right way up. Print one of each file.
 2. Print the deck and the ramp, then hook them together.
 3. Slide three matching shoes on at the back: two under the deck's back wall and one under the ramp's side wall.
 4. Add grip liner between the rungs.
-5. Press firmly on the deck edges, then check the deck temperature under the lamp with an infrared thermometer before he uses it.
+5. Press lightly on the deck edges (under 2 kg) to check that nothing slips, then check the deck temperature under the lamp with an infrared thermometer before he uses it.
 
 ## Repository layout
 
@@ -88,6 +108,8 @@ bearded-dragon-jungle-gym/
 │   └── 3_Leveling_Shoes.stl
 ├── CAD/                      # editable SolidWorks parts and assembly
 ├── docs/
+│   ├── PRINTING.md           # full print settings and steps
+│   ├── strength_check.py     # finite element strength check
 │   ├── images/               # renders and concept sketch
 │   ├── concept_sketch.py     # draws the concept sketch
 │   ├── orient_for_print.py   # turns SolidWorks exports for printing
@@ -99,13 +121,13 @@ bearded-dragon-jungle-gym/
 <details>
 <summary>Earlier versions</summary>
 
-**One-piece version:** the same idea with 5 to 6 mm walls.
+**One-piece version:** the same idea with 5 to 6 mm walls. The loose discs are its leveling feet.
 
 <img src="archive/one-piece-version/render.png" alt="One-piece version" width="70%">
 
-**Concept sketch:** the first idea, as six bolted parts.
+**Concept sketch:** an early layout, planned as six bolted parts.
 
-<img src="docs/images/concept-sketch.png" alt="Original concept sketch" width="70%">
+<img src="docs/images/concept-sketch.png" alt="Concept sketch with ramp-side, hide-side, side and top views" width="100%">
 
 </details>
 
@@ -114,7 +136,7 @@ bearded-dragon-jungle-gym/
 - [x] Tank measurements and concept
 - [x] One-piece SolidWorks model
 - [x] Lighter two-part redesign
-- [x] Fit, overhang and slicing checks
+- [x] Fit, overhang, slicing and strength checks
 - [ ] Print it
 - [ ] Add grip and check the deck temperature
 - [ ] Photos of Fury using it
